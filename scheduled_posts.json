@@ -351,10 +351,11 @@
     "callToAction": "اتصل الآن",
     "scheduledFor": "2026-11-15T12:10:00.000Z",
     "scheduledDateFormatted": "الأحد، ١٥ نوفمبر ٢٠٢٦ في ٠٢:١٠ م",
-    "status": "PENDING",
+    "status": "FAILED",
     "createdAt": "2026-10-31T10:16:31.138Z",
     "imagePath": "C:\\Users\\DELL\\Downloads\\تصميمات الشهر\\9 بوت تعليق.png",
-    "batch": "6_MONTHS_PLAN"
+    "batch": "6_MONTHS_PLAN",
+    "error": "Browser was not found at the configured executablePath (C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe)"
   },
   {
     "id": "post_sched_6m_8_1793441791145",
