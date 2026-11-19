@@ -381,10 +381,11 @@
     "callToAction": "اتصل الآن",
     "scheduledFor": "2026-11-19T18:15:00.000Z",
     "scheduledDateFormatted": "الخميس، ١٩ نوفمبر ٢٠٢٦ في ٠٨:١٥ م",
-    "status": "PENDING",
+    "status": "FAILED",
     "createdAt": "2026-10-31T10:16:31.138Z",
     "imagePath": "D:\\maps seo\\raslan_erp_branded.jpg",
-    "batch": "6_MONTHS_PLAN"
+    "batch": "6_MONTHS_PLAN",
+    "error": "Browser was not found at the configured executablePath (C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe)"
   },
   {
     "id": "post_sched_6m_10_1793441791147",
