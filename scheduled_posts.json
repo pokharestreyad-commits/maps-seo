@@ -396,10 +396,11 @@
     "callToAction": "اتصل الآن",
     "scheduledFor": "2026-11-22T18:15:00.000Z",
     "scheduledDateFormatted": "الأحد، ٢٢ نوفمبر ٢٠٢٦ في ٠٨:١٥ م",
-    "status": "PENDING",
+    "status": "FAILED",
     "createdAt": "2026-10-31T10:16:31.138Z",
     "imagePath": "C:\\Users\\DELL\\Downloads\\تصميمات الشهر\\5 تسيتم البحث.png",
-    "batch": "6_MONTHS_PLAN"
+    "batch": "6_MONTHS_PLAN",
+    "error": "Browser was not found at the configured executablePath (C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe)"
   },
   {
     "id": "post_sched_6m_11_1793441791148",
