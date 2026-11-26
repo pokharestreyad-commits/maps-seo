@@ -1,10 +1,9 @@
 name: 🚀 Maps SEO - 100% Cloud Automated Publisher
 
 on:
-  schedule:
-    # Runs Sunday, Tuesday, Thursday at 10:00 AM UTC
-    - cron: '0 10 * * 0,2,4'
-  workflow_dispatch: # Allows manual 1-click trigger directly from GitHub UI!
+  # Cloud publishing is now handled 100% by Make.com Scenario + Make Data Store.
+  # Keep manual dispatch only so Ubuntu runners do not fail looking for local chrome.exe.
+  workflow_dispatch:
 
 permissions:
   contents: write

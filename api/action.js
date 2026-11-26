@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { getCloudSession, isCloudSessionActive } = require('../scheduler/sessionStore');
+const makeStore = require('../scheduler/makeStore');
 
 function getQueueFilePath() {
   const baseDir = process.env.VERCEL || process.env.NETLIFY ? os.tmpdir() : path.join(__dirname, '..');
@@ -160,6 +161,29 @@ module.exports = async (req, res) => {
       const { postText, image, callToAction = 'اتصل الآن', type = 'تحديث', scheduledFor, isImmediate } = data;
       if (!postText) {
         return res.status(400).json({ success: false, error: 'نص المنشور مطلوب.' });
+      }
+
+      if (makeStore.isConfigured()) {
+        const saved = await makeStore.addRecord({
+          id: `post_${Date.now()}`,
+          businessName,
+          type: type || 'تحديث أسبوعي',
+          body: postText,
+          imageUrl: image || null,
+          callToAction,
+          scheduledFor: scheduledFor || new Date().toISOString(),
+          isImmediate: Boolean(isImmediate)
+        });
+        return res.status(200).json({
+          success: true,
+          actualExecuted: true,
+          action: 'create_post',
+          message: isImmediate
+            ? 'تم إرسال المنشور للنشر الفوري في خرائط جوجل عبر Make.com Cloud! 📸🎉'
+            : 'تمت جدولة المنشور بالصورة في Make.com Cloud بنجاح وسينشر تلقائياً في موعده! 📅',
+          post: saved,
+          scoreGain: 8
+        });
       }
 
       const queue = readQueue();

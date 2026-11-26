@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { generateGooglePosts } = require('../ai/postsGenerator');
+const makeStore = require('../scheduler/makeStore');
 
 function getQueueFilePath() {
   const baseDir = process.env.VERCEL || process.env.NETLIFY ? os.tmpdir() : path.join(__dirname, '..');
@@ -56,9 +57,10 @@ module.exports = async (req, res) => {
 
   try {
     if (req.method === 'GET') {
-      const queue = readQueue();
+      const queue = makeStore.isConfigured() ? await makeStore.listRecords() : readQueue();
       return res.status(200).json({
         success: true,
+        cloudBacked: makeStore.isConfigured(),
         stats: {
           total: queue.length,
           pending: queue.filter(q => q.status === 'PENDING').length,
@@ -96,6 +98,16 @@ module.exports = async (req, res) => {
           };
         });
 
+        if (makeStore.isConfigured()) {
+          const saved = [];
+          for (const item of newItems) saved.push(await makeStore.addRecord(item));
+          return res.status(200).json({
+            success: true,
+            message: `تم توليد وجدولة ${saved.length} منشورات في Make.com Cloud بنجاح.`,
+            scheduledItems: saved
+          });
+        }
+
         const updated = [...queue, ...newItems];
         writeQueue(updated);
 
@@ -108,6 +120,14 @@ module.exports = async (req, res) => {
 
       // 2. Add single custom post
       if (post) {
+        if (makeStore.isConfigured()) {
+          const saved = await makeStore.addRecord(post);
+          return res.status(200).json({
+            success: true,
+            message: 'تمت إضافة المنشور إلى جدول النشر السحابي في Make.com بنجاح.',
+            post: saved
+          });
+        }
         const queue = readQueue();
         const newItem = {
           id: `custom_${Date.now()}`,
@@ -143,6 +163,13 @@ module.exports = async (req, res) => {
       const queue = readQueue();
 
       if (targetId) {
+        if (makeStore.isConfigured()) {
+          await makeStore.deleteRecord(targetId);
+          return res.status(200).json({
+            success: true,
+            message: `تم حذف المنشور (${targetId}) من Make Data Store بنجاح.`
+          });
+        }
         const initialLen = queue.length;
         const filtered = queue.filter(item => item.id !== targetId);
         writeQueue(filtered);
