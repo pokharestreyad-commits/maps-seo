@@ -1316,7 +1316,9 @@ ${postsList}
         }
 
         const isScheduled = scheduleToggle?.checked;
-        const scheduledTime = isScheduled ? datetimeInput?.value : new Date().toISOString();
+        const scheduledTime = (isScheduled && datetimeInput?.value)
+          ? new Date(datetimeInput.value).toISOString()
+          : new Date().toISOString();
         const cta = ctaSelect?.value || 'اتصل الآن';
 
         const origBtnText = submitBtn.innerHTML;
@@ -1399,11 +1401,15 @@ ${postsList}
           } catch {}
 
           const map = new Map();
-          [...clientItems, ...serverItems].forEach(item => {
+          // Server (Make.com Cloud) items take priority over local cache so PUBLISHED status stays accurate
+          [...serverItems, ...clientItems].forEach(item => {
             if (item && item.id && !map.has(item.id)) {
               map.set(item.id, item);
             }
           });
+          if (d.cloudBacked && serverItems.length > 0) {
+            try { localStorage.setItem('maps_seo_scheduled', JSON.stringify(serverItems)); } catch {}
+          }
           const items = Array.from(map.values());
 
           // Filter to posts (items with body/hook or post-like type)
@@ -1629,7 +1635,7 @@ window.publishScheduledPostNow = async function(id) {
     const json = await res.json();
     if (!res.ok) throw new Error(json.error || 'تعذر النشر في Google');
 
-    // Remove or update the pending item
+    // Remove old pending item after immediate clone is queued & triggered
     await fetch(`/api/schedule?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
 
     showToast('🚀 تم نشر المنشور فورياً في خرائط Google بنجاح! 📸🎉');
